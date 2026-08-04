@@ -407,7 +407,10 @@ export default function Hero() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const resize = () => { canvas.width = canvas.offsetWidth; canvas.height = canvas.offsetHeight; };
+    const currentCanvas = canvas;
+    const currentCtx = ctx;
+
+    const resize = () => { currentCanvas.width = currentCanvas.offsetWidth; currentCanvas.height = currentCanvas.offsetHeight; };
     resize();
     window.addEventListener('resize', resize);
 
@@ -426,7 +429,7 @@ export default function Hero() {
         ct < 4.0  ? 0.70 + (ct - 3.0)  / 1.0 * 0.18 : 0.88;
       craneXRef.current += (targetCX - craneXRef.current) * 0.04;
 
-      renderFrame(ctx, canvas.width, canvas.height, t, ct, craneXRef.current);
+      renderFrame(currentCtx, currentCanvas.width, currentCanvas.height, t, ct, craneXRef.current);
       rafRef.current = requestAnimationFrame(loop);
     }
 

@@ -90,7 +90,7 @@ export default function Values() {
             >
               {/* Top accent */}
               <div style={{
-                height: 4, borderRadius: 4,
+                height: 4,
                 background: `linear-gradient(90deg, ${v.color}, ${v.border})`,
                 margin: '-32px -32px 28px',
                 borderRadius: '16px 16px 0 0',
